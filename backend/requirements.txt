@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+pydantic-settings
+python-dotenv
+spacy
+google-generativeai
+
+# Opsional, tapi sangat direkomendasikan
+httpx
