@@ -1,0 +1,64 @@
+# ==================================
+# === SECRETS (SANGAT PENTING!) ===
+# ==================================
+# Abaikan SEMUA file .env di mana pun
+*.env
+.env.*
+.env.local
+
+# Pastikan file .env di backend dan frontend ter-ignore
+backend/.env
+frontend/.env
+
+
+# ==================================
+# === Backend (Python / FastAPI) ===
+# ==================================
+
+# Abaikan folder Virtual Environment (WAJIB)
+backend/.venv/
+backend/venv/
+backend/env/
+
+# Abaikan cache Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Abaikan folder build/dist Python
+backend/dist/
+backend/build/
+
+
+# ==================================
+# === Frontend (React.js / Node) ===
+# ==================================
+
+# Abaikan folder dependencies (WAJIB, ukurannya sangat besar)
+frontend/node_modules/
+
+# Abaikan folder build/dist React
+frontend/build/
+frontend/dist/
+
+# Abaikan log dan file config lokal
+frontend/npm-debug.log*
+frontend/.npm
+frontend/yarn-error.log
+
+
+# ==================================
+# === OS & IDE (Umum) ===
+# ==================================
+
+# File konfigurasi Editor/IDE
+.vscode/
+.idea/
+
+# File sistem operasi
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db

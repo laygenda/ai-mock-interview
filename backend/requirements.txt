@@ -6,6 +6,11 @@ pydantic-settings
 python-dotenv
 spacy
 google-generativeai
+# model spaCy Bahasa Indonesia
+# menggunakan spaCy IndoLEM model dari project resmi IndoNLP
+spacy==3.7.2
+git+https://github.com/indolem/indolem.git@main#subdirectory=ud_idt_spacy
+
 
 # Opsional, tapi sangat direkomendasikan
 httpx
