@@ -56,9 +56,5 @@ frontend/yarn-error.log
 .vscode/
 .idea/
 
-# File sistem operasi
-# macOS
-.DS_Store
-
 # Windows
 Thumbs.db

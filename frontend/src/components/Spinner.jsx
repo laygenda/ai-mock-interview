@@ -1,5 +1,4 @@
 import React from 'react';
-
 /**
  * Komponen loading spinner sederhana menggunakan Tailwind
  */

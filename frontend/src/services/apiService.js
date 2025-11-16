@@ -3,7 +3,6 @@ import axios from 'axios';
 // Alamat API backend Anda yang sedang berjalan
 // Pastikan prefix /api/v1 sesuai dengan yang ada di main.py
 const API_URL = "http://127.0.0.1:8000/api/v1/generate_questions";
-
 /**
  * Mengirim data form ke API backend FastAPI
  * * @param {string} role Role pekerjaan (misal: "Data Analyst")

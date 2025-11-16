@@ -1,7 +1,6 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
 /* Kita beri style dasar untuk body agar terlihat bagus */
 body {
   @apply bg-gray-900 text-white p-4 md:p-8;
