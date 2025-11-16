@@ -10,10 +10,11 @@ app = FastAPI(
 )
 
 # === Konfigurasi CORS ===
-# Ini SANGAT PENTING agar React (di port 3000) bisa
+# Ini SANGAT PENTING agar React (di port 5173) bisa
 # mengakses API ini (di port 8000)
 origins = [
-    "http://localhost:3000",  # Alamat React (frontend)
+    "http://localhost:5173",  # <-- INI YANG BENAR (sesuai port frontend Anda)
+    "http://localhost:3000",  # (tidak apa-apa membiarkan yang lama)
     "http://localhost",
 ]
 

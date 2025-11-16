@@ -4,13 +4,12 @@ sqlalchemy
 psycopg2-binary
 pydantic-settings
 python-dotenv
-spacy
-google-generativeai
-# model spaCy Bahasa Indonesia
-# menggunakan spaCy IndoLEM model dari project resmi IndoNLP
-spacy==3.7.2
-git+https://github.com/indolem/indolem.git@main#subdirectory=ud_idt_spacy
-
-
-# Opsional, tapi sangat direkomendasikan
 httpx
+
+# === Library NLP Baru (Stack Profesional) ===
+yake
+sastrawi
+stanza
+sentence-transformers
+torch # Diperlukan oleh Stanza & Sentence-Transformers
+scikit-learn

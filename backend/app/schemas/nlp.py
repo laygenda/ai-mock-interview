@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from typing import List
+from typing import List, Optional
 
 class NlpResult(BaseModel):
     """
@@ -9,3 +9,9 @@ class NlpResult(BaseModel):
     skills: List[str]
     tools: List[str]
     key_concepts: List[str]
+    
+    main_topic: Optional[str] = None
+    topic_score: Optional[float] = None
+    
+    # === TAMBAHKAN BARIS INI ===
+    secondary_topics: List[str] = [] # Daftar topik sekunder dari LDA

@@ -8,7 +8,7 @@ if defined _OLD_CODEPAGE (
     "%SystemRoot%\System32\chcp.com" 65001 > nul
 )
 
-set VIRTUAL_ENV=D:\GENDA\KULIAH GENDA\project_TM_IKI\ai_mock_interview_project\backend\.venv
+set VIRTUAL_ENV=C:\Users\ASUS VIVOBOOK\Documents\ai_mock_project\backend\.venv
 
 if not defined PROMPT set PROMPT=$P$G
 

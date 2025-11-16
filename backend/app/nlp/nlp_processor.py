@@ -1,70 +1,52 @@
 from app.schemas.nlp import NlpResult
-import spacy
-import re # Untuk membersihkan teks
+from .a_preprocessing import run_preprocessing
+from .b_feature_extraction import extract_manual_keywords, extract_auto_keywords
+from .b_ner import extract_entities
+from .c_modelling import find_main_topic, find_secondary_topics
 
-# === Setup Model spaCy ===
-# spaCy akan kita gunakan untuk tokenisasi, lemmatization, dan POS
-# Jika model belum ada, script ini akan otomatis men-download-nya
-try:
-    nlp = spacy.load("en_core_web_sm")
-    print("Model spaCy 'en_core_web_sm' berhasil dimuat.")
-except OSError:
-    print("Model 'en_core_web_sm' tidak ditemukan. Men-download...")
-    spacy.cli.download("en_core_web_sm")
-    nlp = spacy.load("en_core_web_sm")
-
-# === A. Metode Pre-processing (Metode 1-4) ===
-def preprocess_text(text: str) -> str:
-    # 2. Case Folding
-    text = text.lower()
-    
-    # Menghapus karakter non-alfanumerik sederhana (bisa Anda kembangkan)
-    text = re.sub(r'[^a-z0-9\s]', '', text)
-    
-    # 1, 3, 4 (Tokenize, Stopword, Lemmatize) akan ditangani spaCy
-    # Kita bisa membuatnya lebih eksplisit jika perlu
-    
-    return text
-
-# === B. Metode Ekstraksi (Metode 5-9) ===
-# Ini adalah placeholder sederhana untuk NER/Keyword Extraction Anda.
-# Anda bisa mengganti ini dengan model NER kustom/TF-IDF Anda.
-
-# Corpus sederhana (Metode 10)
-KNOWN_SKILLS = ["python", "sql", "machine learning", "pandas", "numpy", "scikit-learn", "data visualization"]
-KNOWN_TOOLS = ["tableau", "powerbi", "power bi", "airflow", "docker", "git", "shopee", "excel"]
-KNOWN_CONCEPTS = ["churn rate", "analisis churn", "a/b testing", "etl", "data warehouse", "deteksi anomali"]
-
-def simple_extraction(text: str) -> NlpResult:
-    """
-    Placeholder untuk Metode 6 (NER) & 8 (Keyword Extraction).
-    Menggunakan pencocokan kata kunci sederhana.
-    """
-    found_skills = {skill for skill in KNOWN_SKILLS if skill in text}
-    found_tools = {tool for tool in KNOWN_TOOLS if tool in text}
-    found_concepts = {concept for concept in KNOWN_CONCEPTS if concept in text}
-    
-    # Contoh N-gram sederhana (Metode 7) menggunakan spaCy
-    doc = nlp(text)
-    for chunk in doc.noun_chunks:
-        if len(chunk.text.split()) > 1: # Cari frasa (bukan 1 kata)
-            found_concepts.add(chunk.text)
-            
-    return NlpResult(
-        skills=list(found_skills),
-        tools=list(found_tools),
-        key_concepts=list(found_concepts)
-    )
-
-# === Fungsi Utama ===
 def process_text(text: str) -> NlpResult:
     """
-    Fungsi 'otak' NLP yang menjalankan seluruh pipeline.
+    Fungsi 'otak' (Orchestrator) yang menjalankan seluruh pipeline
+    dengan memanggil modul-modul terpisah.
     """
-    # 1. Preprocessing
-    cleaned_text = preprocess_text(text)
     
-    # 2. Ekstraksi (Tempat 12 metode Anda diterapkan)
-    nlp_results = simple_extraction(cleaned_text)
+    print("Memulai pipeline NLP (Refactored)...")
     
-    return nlp_results
+    # --- A. Pre-processing ---
+    text_stopped, text_stemmed = run_preprocessing(text)
+    print(f"Teks Stemmed: {text_stemmed}")
+
+    # --- B. Ekstraksi Fitur ---
+    skills, tools, concepts = extract_manual_keywords(text_stemmed)
+    auto_concepts = extract_auto_keywords(text_stemmed)
+    org_entities = extract_entities(text.lower())
+    
+    # --- C. Analisis Topik ---
+    # 1. Topic Modelling (Sentence-Transformers - Metode 11)
+    main_topic, topic_score = find_main_topic(text_stopped)
+    print(f"Topik Utama Ditemukan: '{main_topic}' (Skor: {topic_score:.4f})")
+    
+    # === TAMBAHKAN BLOK INI ===
+    # 2. Topic Modeling (LDA - Metode 12)
+    # Kita gunakan teks yang sudah di-stem untuk LDA
+    secondary_topics = find_secondary_topics(text_stemmed)
+    # === AKHIR BLOK BARU ===
+
+    # --- D. Finalisasi Hasil ---
+    final_tools = tools.union(org_entities) 
+    final_concepts = concepts.union(auto_concepts)
+    
+    # Hapus keyword yang tumpang tindih
+    final_concepts = final_concepts - final_tools - skills
+
+    result = NlpResult(
+        skills=list(skills),
+        tools=list(final_tools),
+        key_concepts=list(final_concepts),
+        main_topic=main_topic,
+        topic_score=topic_score,
+        secondary_topics=secondary_topics # <-- Tambahkan hasil baru
+    )
+    
+    print(f"Hasil NLP Final: {result.model_dump_json()}")
+    return result
